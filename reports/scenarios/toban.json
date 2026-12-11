@@ -1,0 +1,32 @@
+{
+  "name": "Open the fictional demo, build the schedule, export CSV",
+  "settleMs": 800,
+  "steps": [
+    {
+      "action": "click",
+      "label": "open demo (fictional 60 households)",
+      "selector": "button:has-text(\"デモを開く\")"
+    },
+    {
+      "action": "click",
+      "label": "tab: create / result",
+      "selector": "button[data-tab]:has-text(\"作成・結果\")"
+    },
+    {
+      "action": "click",
+      "label": "build the schedule",
+      "selector": "button:has-text(\"当番表を作る\")",
+      "timeoutMs": 20000
+    },
+    {
+      "action": "download",
+      "label": "export CSV",
+      "selector": "button:text-is(\"CSV\")",
+      "expect": {
+        "filename": "*.csv",
+        "minBytes": 100
+      },
+      "timeoutMs": 20000
+    }
+  ]
+}

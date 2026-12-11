@@ -1,0 +1,21 @@
+{
+  "name": "Type a name and export",
+  "steps": [
+    {
+      "action": "fill",
+      "selector": "#name",
+      "value": "Hanako"
+    },
+    {
+      "action": "download",
+      "selector": "#export",
+      "expect": {
+        "filename": "*.csv",
+        "minBytes": 5,
+        "contains": [
+          "Hanako"
+        ]
+      }
+    }
+  ]
+}

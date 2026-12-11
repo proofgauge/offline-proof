@@ -1,0 +1,175 @@
+# offline-proof
+
+**Does your "offline" web app really stay offline?** offline-proof opens a single HTML file, a local folder, or a local web app in a real browser (Chromium), runs it once normally and once with the network switched off, and writes down every attempt the page makes to reach anything outside itself. You get a report that someone else can re-run and check.
+
+It is for people who publish or review apps that promise "works offline", "no network", or "your data never leaves this computer": small tools, single-file HTML apps, PWAs built locally, internal tools. It is free, MIT licensed, needs no account, no API key and no paid service, and sends no telemetry.
+
+![HTML report of agent-noentry v0.1.1: PASS](docs/report-screenshot.png)
+
+*A real report produced by offline-proof 0.1.0 for [agent-noentry v0.1.1](https://github.com/proofgauge/agent-noentry) ([full HTML report](reports/agent-noentry/report.html)).*
+
+## Start in 3 steps
+
+You need **Node.js** 20 or newer (Node.js is the program that runs JavaScript outside a browser) and a Chromium-based browser. **Chromium** is the open-source browser that Chrome and Edge are built on. If Google Chrome or Microsoft Edge is already installed, offline-proof can use it.
+
+```sh
+git clone https://github.com/proofgauge/offline-proof.git
+cd offline-proof
+npm install        # also builds the tool
+npm run browsers   # downloads Playwright's Chromium (skip if Chrome or Edge is installed)
+node dist/cli.js ./path/to/index.html --report all
+```
+
+Then open `offline-proof-report/report.html`.
+
+Once the package is on npm, the same check will be:
+
+```sh
+npx offline-proof ./index.html
+npx offline-proof ./index.html --report html
+npx offline-proof ./index.html --scenario test.json
+```
+
+**npm** is the public catalogue of JavaScript packages, and **npx** runs a package from it. offline-proof 0.1.0 is **not published to npm yet**, so until then use the local commands above (`node dist/cli.js ...`). They do exactly the same thing.
+
+Other targets:
+
+```sh
+node dist/cli.js ./dist                      # a folder; opens index.html (or --entry app.html)
+node dist/cli.js http://localhost:3000/      # a local server you started yourself
+```
+
+Only `localhost` / `127.0.0.1` URLs are accepted. Remote websites are refused.
+
+## What you get
+
+- `report.json`, `report.md`, and (with `--report html` or `--report all`) a self-contained `report.html`.
+- `badge.svg`: one small badge with the verdict of that run, for a README.
+- A verdict and an **exit code** (the number a script or CI sees when the command ends):
+
+| Verdict | Exit code | Meaning |
+|---|---|---|
+| PASS | 0 | No attempt to reach outside the target was observed, and the page worked offline. |
+| FAIL | 1 | The page tried to reach something outside, depends on an outside file, or broke offline. |
+| INCONCLUSIVE | 2 | The check could not finish (timeout, page never loaded, scenario did not fit). Never counted as a pass. |
+| usage error | 3 | Wrong option, unreadable scenario, and so on. |
+
+Every report records the **SHA-256** of the audited file (a fingerprint that changes if even one byte changes), the browser and Node.js versions, the operating system, the exact conditions, the scenario used, and a list of what was **not** verified.
+
+## Real results: proofgauge offline tools
+
+All 11 published single-file tools of proofgauge were audited on 2026-12-12 (JST) with offline-proof 0.1.0, Chromium 160.0.8195.19 on Linux, with an operation scenario for each tool. All 11 reports are in [`reports/`](reports/).
+
+| Tool (release file) | Scenario | Steps OK (normal / offline) | Downloads | Verdict |
+|---|---|---|---|---|
+| agent-noentry v0.1.1 | demo mode to the last screen, save the report | 4/4 · 4/4 | 1 / 1 | **PASS** |
+| agent-noentry v0.1.1 guide (guide-ja.html) | switch short / long guide | 2/2 · 2/2 | – | **PASS** |
+| 申告ノート shinkoku-note v0.5.2 | choose paths on the hub, press Save | 4/4 · 4/4 | 0 / 0 (see note) | **PASS** |
+| 年金ノート nenkin-note v0.1.2 | open fictional practice family, save to a file | 3/3 · 3/3 | 1 / 1 | **PASS** |
+| 副業ノート fukugyo-note v0.1.1 | open fictional practice family, save to a file | 3/3 · 3/3 | 1 / 1 | **PASS** |
+| 個人事業ノート kojin-jigyo-note v0.1.1 | open fictional practice family, save to a file | 3/3 · 3/3 | 1 / 1 | **PASS** |
+| 医療費ノート iryouhi-note v0.1.3 | open fictional practice family, save to a file | 3/3 · 3/3 | 1 / 1 | **PASS** |
+| 年末調整ノート nenmatsu-note v0.1.3 | open fictional practice family, save to a file | 3/3 · 3/3 | 1 / 1 | **PASS** |
+| おくやみノート okuyami-note v0.1.0 | open fictional practice family, save to a file | 3/3 · 3/3 | 1 / 1 | **PASS** |
+| 明細ノート meisai-note v0.3.0 | open fictional practice family, save | 3/3 · 3/3 | 1 / 1 | **PASS** |
+| toban v0.2.1 | open fictional demo, build schedule, export CSV | 4/4 · 4/4 | 1 / 1 | **PASS** |
+
+No outside attempt, JavaScript error, or warning was recorded for any of them. PASS means "nothing was observed in this run", not "nothing can ever happen".
+
+Note on 申告ノート: that release file is a hub page that points to the other notebooks. Pressing 「ファイルに保存」 there did not start a download, and a retry with a download step timed out in both passes (INCONCLUSIVE, exit 2). So for this file the save-to-file path was **not** verified; the hub navigation was.
+
+### Does it catch problems in these real apps?
+
+A passing result is only useful if the tool would have failed a bad app. So each release file was copied, one fault was planted in each copy, and offline-proof was run on every copy (startup only, no scenario). Details: [`reports/planted-control.txt`](reports/planted-control.txt).
+
+| Planted fault | Other 9 tools | agent-noentry and its guide |
+|---|---|---|
+| none (original file) | PASS, all 9 | PASS, both files |
+| external stylesheet (`fonts.example.invalid`) | FAIL, all 9 | FAIL, both files |
+| delayed `fetch` after 1 second (`collector.example.invalid`) | FAIL, all 9 | not run by the page (see below) |
+| `navigator.sendBeacon` (`stats.example.invalid`) | FAIL, all 9 | not run by the page (see below) |
+
+For the 9 tools that allow inline scripts, all 27 planted copies failed as expected. agent-noentry and its guide allow only their own hashed inline script (`script-src 'sha256-...'`). The browser refused the planted inline scripts before they ran, so they never sent anything, and those 4 copies stayed PASS. Their reports now say so in a note (`CSP_BLOCKED_INLINE_SCRIPT`), and the planted external stylesheet in the same files was still caught. In short, on those two files a fault hidden in a new inline script is stopped by the page itself, but offline-proof does not turn it into FAIL.
+
+## Scenarios: test the buttons, not only startup
+
+Without a scenario, only page startup and a few seconds of idle time are observed. A **scenario** is a JSON file of steps, such as clicking, typing, uploading a sample file, and checking a download.
+
+```json
+{
+  "name": "Fill the sample and save",
+  "steps": [
+    { "action": "fill", "selector": "#name", "value": "sample" },
+    { "action": "download", "selector": "#save", "expect": { "filename": "*.json", "minBytes": 10 } }
+  ]
+}
+```
+
+```sh
+node dist/cli.js ./index.html --scenario scenario.json --report all
+```
+
+Actions: `click`, `dblclick`, `hover`, `check`, `uncheck`, `fill`, `select`, `press`, `upload`, `wait`, `waitFor`, `expectVisible`, `expectText`, `navigate` (inside the target only), `reload`, `download`. See [docs/scenario.md](docs/scenario.md) and the real examples in [`reports/scenarios/`](reports/scenarios/).
+
+## Use in CI
+
+```yaml
+- run: npm ci
+- run: npx playwright-core install --with-deps chromium-headless-shell
+- run: node dist/cli.js ./index.html --scenario scenario.json --report all
+- uses: actions/upload-artifact@v4
+  if: always()
+  with: { name: offline-proof-report, path: offline-proof-report }
+```
+
+The step fails the job on FAIL (1), INCONCLUSIVE (2), or a usage error (3). `--strict` also fails on warnings.
+
+## How it differs from existing tools
+
+| Tool | What it does | Difference |
+|---|---|---|
+| Playwright network mocking (`page.route`, `routeFromHAR`, `context.setOffline`) | Building blocks for writing your own browser tests | You still have to write the test, decide what counts, and format results. offline-proof is a ready-made check with verdicts, exit codes, reports, SHA-256 and a list of unverified items. |
+| Lighthouse (PWA checks) | Checks installability and some offline behavior of a served site | Aimed at PWAs on a server, not at "did this page try to reach outside". offline-proof targets single HTML files opened from disk and local apps, and records attempts even when they fail. |
+| Blacklight (The Markup) | Scans public websites for trackers and third-party requests | Built for live public sites and privacy journalism. offline-proof works on local files without internet, compares normal and offline runs, and can drive buttons through a scenario. |
+| CSP analyzers / reading the CSP | Check what a Content Security Policy (a browser rule that limits what a page may load or contact) allows | A policy says what *should* be blocked. offline-proof records what the page actually did, including requests the page's own CSP refused. |
+
+Checked on 2026-12-12 (JST): the npm name `offline-proof` was unused (registry returned 404), and no GitHub repository named exactly `offline-proof` was found. Similar names exist for unrelated projects (for example `offline-proofcheck`, a proofreading tool).
+
+## What it can and cannot guarantee
+
+It can show, for one file (identified by SHA-256), one browser and one set of steps:
+
+- whether the page tried to reach anything outside itself over HTTP, HTTPS, WebSocket, EventSource, sendBeacon, and requests refused by its own CSP;
+- whether it declares outside scripts, stylesheets, fonts, images or frames;
+- whether it loads and keeps working with the network off, compared with the normal run;
+- whether JavaScript errors appear only when offline;
+- whether the scenario steps, including downloads, succeed in both runs.
+
+It cannot guarantee:
+
+- **Code paths that were not exercised.** Buttons not in the scenario, other data, or timers that fire after the observation window are not seen. Not observing a request does not prove that none exists.
+- **Other browsers.** Only Chromium is tested; Firefox and Safari can differ.
+- **Attempts that never became requests.** An inline script refused by the page's own CSP never runs, so it sends nothing and is reported only as a note (see the planted-fault results). WebRTC and WebTransport are seen only as API calls.
+- **Anything outside the page.** Traffic from the browser itself, extensions, the operating system, or helper programs is out of scope.
+- **That no personal data leaves.** Network activity and personal data are different questions: a download or the clipboard can carry data without any network request, and offline-proof does not read request or file contents.
+
+Service workers (scripts that can cache pages for offline use) are blocked by default; use `--service-workers allow` to include them.
+
+By default, outside requests in the normal run are answered locally and never leave your machine (`--online stub`). Reports never contain request bodies, query strings, typed values, or downloaded file contents. Only audit apps you own or are allowed to test.
+
+## More options
+
+`node dist/cli.js --help` lists every option: `--wait`, `--settle`, `--passes`, `--serve`, `--browser`, `--screenshot`, `--badge`, `--strict` and others.
+
+## Development
+
+```sh
+npm install
+npm test      # builds, then runs unit and end-to-end tests in real Chromium, without internet
+```
+
+See [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md) and [CHANGELOG.md](CHANGELOG.md). [日本語のREADME](README.ja.md)
+
+## Disclaimer
+
+offline-proof is provided "as is", without warranty of any kind. Nothing is absolute: browsers, web technology and rules change, and the behaviors this tool relies on can change too. A PASS covers only what was observed in that run. The author accepts no liability for any damage, data loss, leaked API keys or other secrets, or any resulting claims.

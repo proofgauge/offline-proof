@@ -1,0 +1,10 @@
+{
+  "name": "Button that does not exist",
+  "steps": [
+    {
+      "action": "click",
+      "selector": "#does-not-exist",
+      "timeoutMs": 1000
+    }
+  ]
+}

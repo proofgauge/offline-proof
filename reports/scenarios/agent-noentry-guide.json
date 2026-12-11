@@ -1,0 +1,16 @@
+{
+  "name": "Switch between short and long guide",
+  "settleMs": 500,
+  "steps": [
+    {
+      "action": "click",
+      "label": "short version",
+      "selector": "label[for=m-short]"
+    },
+    {
+      "action": "click",
+      "label": "long version",
+      "selector": "label[for=m-long]"
+    }
+  ]
+}

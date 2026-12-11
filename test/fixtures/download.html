@@ -1,0 +1,9 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Offline export</title></head>
+<body><h1>Make a CSV</h1><label>Name <input id="name"></label><button id="export">Download CSV</button><script>
+document.getElementById('export').addEventListener('click', function(){
+  var v = document.getElementById('name').value;
+  var blob = new Blob(['name\n' + v + '\n'], {type: 'text/csv'});
+  var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'export.csv';
+  document.body.appendChild(a); a.click(); a.remove();
+});
+</script></body></html>

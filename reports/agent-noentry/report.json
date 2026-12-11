@@ -1,0 +1,347 @@
+{
+  "tool": {
+    "name": "offline-proof",
+    "version": "0.1.0",
+    "reportSchema": 1
+  },
+  "verdict": "PASS",
+  "verdictReason": "No attempt to reach anything outside the target was observed in 2 pass(es) (up to 9511 ms each, with the scenario), and the page worked offline. This covers only what was observed.",
+  "startedAt": "2026-12-11T23:33:35.002Z",
+  "durationMs": 19042,
+  "target": {
+    "input": "releases/agent-noentry-v0.1.1/agent-noentry.html",
+    "type": "file",
+    "entry": "agent-noentry.html",
+    "openedAs": "file",
+    "sha256": "38e1f27bb2ee310271b7b7e9fe870053c14524644860dde77d530bfc2f0eed6b",
+    "sha256Note": "SHA-256 of the audited file.",
+    "files": [
+      {
+        "path": "agent-noentry.html",
+        "bytes": 128598,
+        "sha256": "38e1f27bb2ee310271b7b7e9fe870053c14524644860dde77d530bfc2f0eed6b"
+      }
+    ],
+    "filesTruncated": false
+  },
+  "conditions": {
+    "passes": [
+      "normal",
+      "offline"
+    ],
+    "normalNetwork": "stub: requests outside the target are answered locally with an empty response and never leave this machine; browser DNS is disabled except for localhost",
+    "offlineMethod": "Playwright offline emulation, plus every request outside the target is aborted and recorded; browser DNS disabled except for localhost",
+    "serviceWorkers": "blocked (default)",
+    "waitMs": 3000,
+    "settleMs": 800,
+    "timeoutMs": 30000,
+    "scenario": {
+      "name": "Demo mode (no folder) to the last screen, save the report",
+      "steps": 4,
+      "sha256": "6ff82975c9d89761a3625b55eee3ebba3df613d28645b5c18570998898a9a419"
+    },
+    "strict": false,
+    "commandLine": "offline-proof releases/agent-noentry-v0.1.1/agent-noentry.html --scenario scenarios/agent-noentry.json --out reports/agent-noentry --report all --screenshot"
+  },
+  "environment": {
+    "browser": "Playwright Chromium",
+    "browserVersion": "160.0.8195.19",
+    "automation": "playwright-core 1.66.0",
+    "node": "v24.22.3",
+    "os": "Linux 6.12.115+",
+    "arch": "x64"
+  },
+  "findings": [
+    {
+      "severity": "info",
+      "code": "CSP",
+      "message": "The page declares a Content Security Policy with connect-src or default-src 'none'. offline-proof checks what the page actually does, not only what the policy says."
+    },
+    {
+      "severity": "info",
+      "code": "UNCONTACTED_URL_MENTIONS",
+      "message": "25 external host(s) appear as text in the source but were not contacted during this run (www.rfc-editor.org, cloud.google.com, developer.hashicorp.com, docs.aws.amazon.com, docs.docker.com, ...). Usually links or docs; they may also be code paths this run did not exercise."
+    }
+  ],
+  "passes": [
+    {
+      "mode": "normal",
+      "completed": true,
+      "loaded": true,
+      "loadMs": 21,
+      "loadError": null,
+      "observedMs": 9511,
+      "attempts": [],
+      "pageErrors": [],
+      "consoleErrors": [],
+      "localFailures": [],
+      "localRequests": 1,
+      "snapshot": {
+        "url": "file:///.../agent-noentry.html",
+        "title": "agent-noentry",
+        "textLength": 2019,
+        "elementCount": 190,
+        "navigatorOnLine": true,
+        "csp": "default-src 'none'; script-src 'sha256-llnmI/lsSgkoviTSy+mJlmmIRErziiGY/L8piHmJ+cI='; style-src 'sha256-br9Ib1is2JZJ0l5pAGDULV55ExOeuSHbBhWDt0y7DOw='; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; worker-src 'none'; object-src 'none'"
+      },
+      "steps": [
+        {
+          "index": 1,
+          "action": "click",
+          "label": "try the demo",
+          "selector": "#b-demo",
+          "status": "ok",
+          "ms": 863
+        },
+        {
+          "index": 2,
+          "action": "click",
+          "label": "next screen",
+          "selector": "#b-next",
+          "status": "ok",
+          "ms": 871
+        },
+        {
+          "index": 3,
+          "action": "click",
+          "label": "next screen",
+          "selector": "#b-next",
+          "status": "ok",
+          "ms": 833
+        },
+        {
+          "index": 4,
+          "action": "download",
+          "label": "save report (no values inside)",
+          "selector": "#b-report",
+          "status": "ok",
+          "ms": 825
+        }
+      ],
+      "downloads": [
+        {
+          "step": 4,
+          "filename": "agent-noentry-report.md",
+          "bytes": 641,
+          "sha256": "d045790da6264fca266c2682185d17908e253970ec450c3a3da04efdb480f92e"
+        }
+      ],
+      "serviceWorkerRegistrations": [],
+      "dialogs": 0,
+      "popups": 0,
+      "internalErrors": [],
+      "screenshot": "screenshot-normal.png"
+    },
+    {
+      "mode": "offline",
+      "completed": true,
+      "loaded": true,
+      "loadMs": 16,
+      "loadError": null,
+      "observedMs": 9412,
+      "attempts": [],
+      "pageErrors": [],
+      "consoleErrors": [],
+      "localFailures": [],
+      "localRequests": 1,
+      "snapshot": {
+        "url": "file:///.../agent-noentry.html",
+        "title": "agent-noentry",
+        "textLength": 2019,
+        "elementCount": 190,
+        "navigatorOnLine": false,
+        "csp": "default-src 'none'; script-src 'sha256-llnmI/lsSgkoviTSy+mJlmmIRErziiGY/L8piHmJ+cI='; style-src 'sha256-br9Ib1is2JZJ0l5pAGDULV55ExOeuSHbBhWDt0y7DOw='; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; worker-src 'none'; object-src 'none'"
+      },
+      "steps": [
+        {
+          "index": 1,
+          "action": "click",
+          "label": "try the demo",
+          "selector": "#b-demo",
+          "status": "ok",
+          "ms": 843
+        },
+        {
+          "index": 2,
+          "action": "click",
+          "label": "next screen",
+          "selector": "#b-next",
+          "status": "ok",
+          "ms": 828
+        },
+        {
+          "index": 3,
+          "action": "click",
+          "label": "next screen",
+          "selector": "#b-next",
+          "status": "ok",
+          "ms": 828
+        },
+        {
+          "index": 4,
+          "action": "download",
+          "label": "save report (no values inside)",
+          "selector": "#b-report",
+          "status": "ok",
+          "ms": 826
+        }
+      ],
+      "downloads": [
+        {
+          "step": 4,
+          "filename": "agent-noentry-report.md",
+          "bytes": 641,
+          "sha256": "d045790da6264fca266c2682185d17908e253970ec450c3a3da04efdb480f92e"
+        }
+      ],
+      "serviceWorkerRegistrations": [],
+      "dialogs": 0,
+      "popups": 0,
+      "internalErrors": [],
+      "screenshot": "screenshot-offline.png"
+    }
+  ],
+  "declaredDependencies": [],
+  "outboundLinks": 0,
+  "sourceMentions": [
+    {
+      "host": "www.rfc-editor.org",
+      "count": 5,
+      "example": "https://www.rfc-editor.org/rfc/rfc7468"
+    },
+    {
+      "host": "cloud.google.com",
+      "count": 3,
+      "example": "https://cloud.google.com/docs/authentication/application-default-credentials"
+    },
+    {
+      "host": "developer.hashicorp.com",
+      "count": 2,
+      "example": "https://developer.hashicorp.com/terraform/language/state/sensitive-data"
+    },
+    {
+      "host": "docs.aws.amazon.com",
+      "count": 2,
+      "example": "https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-files.html"
+    },
+    {
+      "host": "docs.docker.com",
+      "count": 2,
+      "example": "https://docs.docker.com/compose/how-tos/environment-variables/variable-interpolation/"
+    },
+    {
+      "host": "docs.stripe.com",
+      "count": 2,
+      "example": "https://docs.stripe.com/keys"
+    },
+    {
+      "host": "git-scm.com",
+      "count": 2,
+      "example": "https://git-scm.com/docs/git-credential-store"
+    },
+    {
+      "host": "man.openbsd.org",
+      "count": 2,
+      "example": "https://man.openbsd.org/ssh-keygen"
+    },
+    {
+      "host": "nextjs.org",
+      "count": 2,
+      "example": "https://nextjs.org/docs/app/guides/environment-variables"
+    },
+    {
+      "host": "cheatsheetseries.owasp.org",
+      "count": 1,
+      "example": "https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html"
+    },
+    {
+      "host": "developers.cloudflare.com",
+      "count": 1,
+      "example": "https://developers.cloudflare.com/workers/configuration/secrets/"
+    },
+    {
+      "host": "direnv.net",
+      "count": 1,
+      "example": "https://direnv.net/"
+    },
+    {
+      "host": "docs.github.com",
+      "count": 1,
+      "example": "https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/about-authentication-to-github"
+    },
+    {
+      "host": "docs.npmjs.com",
+      "count": 1,
+      "example": "https://docs.npmjs.com/cli/v10/configuring-npm/npmrc"
+    },
+    {
+      "host": "docs.oracle.com",
+      "count": 1,
+      "example": "https://docs.oracle.com/en/java/javase/21/docs/specs/man/keytool.html"
+    },
+    {
+      "host": "docs.slack.dev",
+      "count": 1,
+      "example": "https://docs.slack.dev/authentication/tokens"
+    },
+    {
+      "host": "everything.curl.dev",
+      "count": 1,
+      "example": "https://everything.curl.dev/usingcurl/netrc.html"
+    },
+    {
+      "host": "guides.rubyonrails.org",
+      "count": 1,
+      "example": "https://guides.rubyonrails.org/security.html"
+    },
+    {
+      "host": "httpd.apache.org",
+      "count": 1,
+      "example": "https://httpd.apache.org/docs/2.4/programs/htpasswd.html"
+    },
+    {
+      "host": "keepass.info",
+      "count": 1,
+      "example": "https://keepass.info/help/kb/kdbx.html"
+    },
+    {
+      "host": "kubernetes.io",
+      "count": 1,
+      "example": "https://kubernetes.io/docs/concepts/configuration/organize-cluster-access-kubeconfig/"
+    },
+    {
+      "host": "learn.microsoft.com",
+      "count": 1,
+      "example": "https://learn.microsoft.com/en-us/azure/azure-functions/functions-develop-local"
+    },
+    {
+      "host": "packaging.python.org",
+      "count": 1,
+      "example": "https://packaging.python.org/en/latest/specifications/pypirc/"
+    },
+    {
+      "host": "www.postgresql.org",
+      "count": 1,
+      "example": "https://www.postgresql.org/docs/current/libpq-pgpass.html"
+    },
+    {
+      "host": "www.sqlite.org",
+      "count": 1,
+      "example": "https://www.sqlite.org/fileformat.html"
+    }
+  ],
+  "sourceApiMentions": [],
+  "unverified": [
+    "Code paths that did not run: only the scenario steps (4) were exercised. Other buttons, settings, dates, languages or saved data may trigger requests that were not observed.",
+    "Activity after the observation window: offline-proof waited 3000 ms after load, 800 ms after each step and 3000 ms after the last step. Timers that fire later were not seen.",
+    "Only Chromium was tested. Firefox and Safari can behave differently.",
+    "Only page-initiated traffic is observed. Traffic from the browser itself, extensions, the operating system, or a native helper app is out of scope.",
+    "WebRTC and WebTransport are detected from API calls only; their traffic cannot be intercepted. WebSockets opened inside web workers are not intercepted.",
+    "Service workers were blocked; behavior that depends on a service worker cache was not tested.",
+    "Network activity is not the same as personal data leaving. offline-proof does not inspect request contents, and it does not prove that no data leaves through downloads, the clipboard or printing."
+  ],
+  "notes": [
+    "Only audit apps you own or have permission to test.",
+    "Request bodies, query strings, form values and downloaded file contents are never written to this report."
+  ]
+}

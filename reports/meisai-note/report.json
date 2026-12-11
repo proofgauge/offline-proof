@@ -1,0 +1,247 @@
+{
+  "tool": {
+    "name": "offline-proof",
+    "version": "0.1.0",
+    "reportSchema": 1
+  },
+  "verdict": "PASS",
+  "verdictReason": "No attempt to reach anything outside the target was observed in 2 pass(es) (up to 9297 ms each, with the scenario), and the page worked offline. This covers only what was observed.",
+  "startedAt": "2026-12-11T23:35:05.797Z",
+  "durationMs": 18595,
+  "target": {
+    "input": "releases/meisai-note-v0.3.0/明細ノート.html",
+    "type": "file",
+    "entry": "明細ノート.html",
+    "openedAs": "file",
+    "sha256": "e02fefa40e2b21fd076c2455ea1821a2c0f17a0a161cfdf34d7f7308670d250b",
+    "sha256Note": "SHA-256 of the audited file.",
+    "files": [
+      {
+        "path": "明細ノート.html",
+        "bytes": 342897,
+        "sha256": "e02fefa40e2b21fd076c2455ea1821a2c0f17a0a161cfdf34d7f7308670d250b"
+      }
+    ],
+    "filesTruncated": false
+  },
+  "conditions": {
+    "passes": [
+      "normal",
+      "offline"
+    ],
+    "normalNetwork": "stub: requests outside the target are answered locally with an empty response and never leave this machine; browser DNS is disabled except for localhost",
+    "offlineMethod": "Playwright offline emulation, plus every request outside the target is aborted and recorded; browser DNS disabled except for localhost",
+    "serviceWorkers": "blocked (default)",
+    "waitMs": 3000,
+    "settleMs": 800,
+    "timeoutMs": 30000,
+    "scenario": {
+      "name": "Open the fictional practice family, then save",
+      "steps": 3,
+      "sha256": "ebc09d3880a19e25f1713a0a66d258766cc3243fbf441403e2018f003c91d5a7"
+    },
+    "strict": false,
+    "commandLine": "offline-proof releases/meisai-note-v0.3.0/明細ノート.html --scenario scenarios/meisai-note.json --out reports/meisai-note --report all --screenshot"
+  },
+  "environment": {
+    "browser": "Playwright Chromium",
+    "browserVersion": "160.0.8195.19",
+    "automation": "playwright-core 1.66.0",
+    "node": "v24.22.3",
+    "os": "Linux 6.12.115+",
+    "arch": "x64"
+  },
+  "findings": [
+    {
+      "severity": "info",
+      "code": "CSP",
+      "message": "The page declares a Content Security Policy with connect-src or default-src 'none'. offline-proof checks what the page actually does, not only what the policy says."
+    },
+    {
+      "severity": "info",
+      "code": "UNCONTACTED_URL_MENTIONS",
+      "message": "9 external host(s) appear as text in the source but were not contacted during this run (www.nta.go.jp, laws.e-gov.go.jp, support.yayoi-kk.co.jp, biz.moneyforward.com, json-schema.org, ...). Usually links or docs; they may also be code paths this run did not exercise."
+    }
+  ],
+  "passes": [
+    {
+      "mode": "normal",
+      "completed": true,
+      "loaded": true,
+      "loadMs": 150,
+      "loadError": null,
+      "observedMs": 9297,
+      "attempts": [],
+      "pageErrors": [],
+      "consoleErrors": [],
+      "localFailures": [],
+      "localRequests": 1,
+      "snapshot": {
+        "url": "file:///.../%E6%98%8E%E7%B4%B0%E3%83%8E%E3%83%BC%E3%83%88.html",
+        "title": "明細ノート — 明細を入れるだけで家計簿（データはこのパソコンの外に出ません）",
+        "textLength": 492,
+        "elementCount": 89,
+        "navigatorOnLine": true,
+        "csp": "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'"
+      },
+      "steps": [
+        {
+          "index": 1,
+          "action": "click",
+          "label": "open demo data (fictional)",
+          "selector": "button:has-text(\"練習用の家族\")",
+          "status": "ok",
+          "ms": 919
+        },
+        {
+          "index": 2,
+          "action": "wait",
+          "status": "ok",
+          "ms": 1303
+        },
+        {
+          "index": 3,
+          "action": "download",
+          "label": "save to a file",
+          "selector": "button:has-text(\"保存\")",
+          "status": "ok",
+          "ms": 825
+        }
+      ],
+      "downloads": [
+        {
+          "step": 3,
+          "filename": "明細ノート_2026_控え_202612120835.json",
+          "bytes": 128181,
+          "sha256": "48964b8181d1c7f962c6ddf04dbc089c1297ad28959d9e891abbeab52a8b894f"
+        }
+      ],
+      "serviceWorkerRegistrations": [],
+      "dialogs": 0,
+      "popups": 0,
+      "internalErrors": [],
+      "screenshot": "screenshot-normal.png"
+    },
+    {
+      "mode": "offline",
+      "completed": true,
+      "loaded": true,
+      "loadMs": 42,
+      "loadError": null,
+      "observedMs": 9194,
+      "attempts": [],
+      "pageErrors": [],
+      "consoleErrors": [],
+      "localFailures": [],
+      "localRequests": 1,
+      "snapshot": {
+        "url": "file:///.../%E6%98%8E%E7%B4%B0%E3%83%8E%E3%83%BC%E3%83%88.html",
+        "title": "明細ノート — 明細を入れるだけで家計簿（データはこのパソコンの外に出ません）",
+        "textLength": 492,
+        "elementCount": 89,
+        "navigatorOnLine": false,
+        "csp": "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'"
+      },
+      "steps": [
+        {
+          "index": 1,
+          "action": "click",
+          "label": "open demo data (fictional)",
+          "selector": "button:has-text(\"練習用の家族\")",
+          "status": "ok",
+          "ms": 933
+        },
+        {
+          "index": 2,
+          "action": "wait",
+          "status": "ok",
+          "ms": 1302
+        },
+        {
+          "index": 3,
+          "action": "download",
+          "label": "save to a file",
+          "selector": "button:has-text(\"保存\")",
+          "status": "ok",
+          "ms": 827
+        }
+      ],
+      "downloads": [
+        {
+          "step": 3,
+          "filename": "明細ノート_2026_控え_202612120835.json",
+          "bytes": 128180,
+          "sha256": "5dafde04fa24b37d422e52da3e6d53818e7bc9442b005cd3d4b1f9ab894325a2"
+        }
+      ],
+      "serviceWorkerRegistrations": [],
+      "dialogs": 0,
+      "popups": 0,
+      "internalErrors": [],
+      "screenshot": "screenshot-offline.png"
+    }
+  ],
+  "declaredDependencies": [],
+  "outboundLinks": 0,
+  "sourceMentions": [
+    {
+      "host": "www.nta.go.jp",
+      "count": 12,
+      "example": "https://www.nta.go.jp/taxes/shiraberu/shinkoku/kojin_jigyo/kichou03.pdf"
+    },
+    {
+      "host": "laws.e-gov.go.jp",
+      "count": 2,
+      "example": "https://laws.e-gov.go.jp/law/[redacted]"
+    },
+    {
+      "host": "support.yayoi-kk.co.jp",
+      "count": 2,
+      "example": "https://support.yayoi-kk.co.jp/faq_Subcontents.html?[query removed]"
+    },
+    {
+      "host": "biz.moneyforward.com",
+      "count": 1,
+      "example": "https://biz.moneyforward.com/support/account/guide/import-books/ib01.html"
+    },
+    {
+      "host": "json-schema.org",
+      "count": 1,
+      "example": "https://json-schema.org/draft/2020-12/schema"
+    },
+    {
+      "host": "proofgauge.invalid",
+      "count": 1,
+      "example": "https://proofgauge.invalid/meisai-note/meisai-import.schema.json"
+    },
+    {
+      "host": "support.freee.co.jp",
+      "count": 1,
+      "example": "https://support.freee.co.jp/hc/ja/articles/[redacted]"
+    },
+    {
+      "host": "www.keisan.nta.go.jp",
+      "count": 1,
+      "example": "https://www.keisan.nta.go.jp/"
+    },
+    {
+      "host": "www.stat.go.jp",
+      "count": 1,
+      "example": "https://www.stat.go.jp/data/kakei/koumoku/bunrui2025.html"
+    }
+  ],
+  "sourceApiMentions": [],
+  "unverified": [
+    "Code paths that did not run: only the scenario steps (3) were exercised. Other buttons, settings, dates, languages or saved data may trigger requests that were not observed.",
+    "Activity after the observation window: offline-proof waited 3000 ms after load, 800 ms after each step and 3000 ms after the last step. Timers that fire later were not seen.",
+    "Only Chromium was tested. Firefox and Safari can behave differently.",
+    "Only page-initiated traffic is observed. Traffic from the browser itself, extensions, the operating system, or a native helper app is out of scope.",
+    "WebRTC and WebTransport are detected from API calls only; their traffic cannot be intercepted. WebSockets opened inside web workers are not intercepted.",
+    "Service workers were blocked; behavior that depends on a service worker cache was not tested.",
+    "Network activity is not the same as personal data leaving. offline-proof does not inspect request contents, and it does not prove that no data leaves through downloads, the clipboard or printing."
+  ],
+  "notes": [
+    "Only audit apps you own or have permission to test.",
+    "Request bodies, query strings, form values and downloaded file contents are never written to this report."
+  ]
+}

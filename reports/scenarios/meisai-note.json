@@ -1,0 +1,23 @@
+{
+  "name": "Open the fictional practice family, then save",
+  "settleMs": 800,
+  "steps": [
+    {
+      "action": "click",
+      "label": "open demo data (fictional)",
+      "selector": "button:has-text(\"練習用の家族\")"
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "download",
+      "label": "save to a file",
+      "selector": "button:has-text(\"保存\")",
+      "expect": {
+        "minBytes": 100
+      }
+    }
+  ]
+}

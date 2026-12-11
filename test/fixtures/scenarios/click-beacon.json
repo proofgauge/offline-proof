@@ -1,0 +1,14 @@
+{
+  "name": "Click save",
+  "steps": [
+    {
+      "action": "click",
+      "selector": "#save"
+    },
+    {
+      "action": "expectText",
+      "selector": "#msg",
+      "contains": "saved"
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "name": "offline-proof",
+  "version": "0.1.0",
+  "dependencies": {
+    "playwright-core": "^1.66.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "typescript": "^5.9.3"
+  },
+  "description": "Check in a real browser whether an 'offline' web app really makes no network requests, and get a reproducible PASS / FAIL / INCONCLUSIVE report.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "offline-proof": "dist/cli.js"
+  },
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "README.ja.md",
+    "LICENSE",
+    "CHANGELOG.md",
+    "docs"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "prepare": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test --test-concurrency=1 test/unit.test.mjs test/e2e.test.mjs",
+    "browsers": "playwright-core install chromium-headless-shell"
+  },
+  "keywords": [
+    "offline",
+    "privacy",
+    "network",
+    "audit",
+    "playwright",
+    "single-file",
+    "html",
+    "ci"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/proofgauge/offline-proof.git"
+  },
+  "homepage": "https://github.com/proofgauge/offline-proof#readme",
+  "author": "proofgauge"
+}

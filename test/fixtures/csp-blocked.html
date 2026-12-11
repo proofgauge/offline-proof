@@ -1,0 +1,6 @@
+<!doctype html><html><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>CSP blocks it</title></head>
+<body><h1>CSP refuses the request</h1><script>
+fetch('https://telemetry.example.invalid/hit').catch(function(){});
+</script></body></html>

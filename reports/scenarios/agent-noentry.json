@@ -1,0 +1,29 @@
+{
+  "name": "Demo mode (no folder) to the last screen, save the report",
+  "settleMs": 800,
+  "steps": [
+    {
+      "action": "click",
+      "label": "try the demo",
+      "selector": "#b-demo"
+    },
+    {
+      "action": "click",
+      "label": "next screen",
+      "selector": "#b-next"
+    },
+    {
+      "action": "click",
+      "label": "next screen",
+      "selector": "#b-next"
+    },
+    {
+      "action": "download",
+      "label": "save report (no values inside)",
+      "selector": "#b-report",
+      "expect": {
+        "minBytes": 100
+      }
+    }
+  ]
+}

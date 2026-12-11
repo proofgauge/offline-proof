@@ -1,0 +1,26 @@
+{
+  "name": "Choose paths on the hub screen and press Save",
+  "settleMs": 800,
+  "steps": [
+    {
+      "action": "click",
+      "label": "choose: pension",
+      "selector": "button[data-choose]:has-text(\"年金をもらっている\")"
+    },
+    {
+      "action": "click",
+      "label": "choose: employee with side income",
+      "selector": "button[data-choose]:has-text(\"会社員で、副業の収入がある\")"
+    },
+    {
+      "action": "click",
+      "label": "how to use okuyami-note",
+      "selector": "button[data-okuyami]"
+    },
+    {
+      "action": "click",
+      "label": "press Save (no download expected on the hub, see reports/README.md)",
+      "selector": "button:has-text(\"ファイルに保存\")"
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+# Planted-fault control run (offline-proof 0.1.0, 2026-12-11T23:27Z, Linux, startup only, no scenario)
+# For each real release file: the original, then 3 copies with one planted fault each. Every planted copy should FAIL,
+# unless the page's own Content Security Policy refuses the planted inline script so that it never runs (marked 'note').
+# Planted URLs use the reserved .invalid domain and never leave the machine.
+
+## agent-noentry-v0.1.1/agent-noentry.html
+ok   original                       exit 0  PASS: No attempt to reach anything outside the target was observed in 2 pass(es) (up to 3068 ms each, startup only), and
+note planted-delayed-fetch          exit 0  PASS: No attempt to reach anything outside the target was observed in 2 pass(es) (up to 3066 ms each, startup only), and  [planted inline script was refused by the page's own CSP and never ran; not an outside attempt]
+ok   planted-external-stylesheet    exit 1  FAIL: 1 attempt(s) to reach something outside the target during the normal pass (fonts.example.invalid). offline-proof s
+note planted-beacon                 exit 0  PASS: No attempt to reach anything outside the target was observed in 2 pass(es) (up to 3067 ms each, startup only), and  [planted inline script was refused by the page's own CSP and never ran; not an outside attempt]
+control exit: 0
+
+## agent-noentry-v0.1.1/guide-ja.html
+ok   original                       exit 0  PASS: No attempt to reach anything outside the target was observed in 2 pass(es) (up to 3075 ms each, startup only), and
+note planted-delayed-fetch          exit 0  PASS: No attempt to reach anything outside the target was observed in 2 pass(es) (up to 3075 ms each, startup only), and  [planted inline script was refused by the page's own CSP and never ran; not an outside attempt]
+ok   planted-external-stylesheet    exit 1  FAIL: 1 attempt(s) to reach something outside the target during the normal pass (fonts.example.invalid). offline-proof s
+note planted-beacon                 exit 0  PASS: No attempt to reach anything outside the target was observed in 2 pass(es) (up to 3077 ms each, startup only), and  [planted inline script was refused by the page's own CSP and never ran; not an outside attempt]
+control exit: 0
+
+## fukugyo-note-v0.1.1/副業ノート.html
+ok   original                       exit 0  PASS: No attempt to reach anything outside the target was observed in 2 pass(es) (up to 3207 ms each, startup only), and
+ok   planted-delayed-fetch          exit 1  FAIL: 1 attempt(s) to reach something outside the target during the normal pass (collector.example.invalid). offline-pro
+ok   planted-external-stylesheet    exit 1  FAIL: 1 attempt(s) to reach something outside the target during the normal pass (fonts.example.invalid). offline-proof s
+ok   planted-beacon                 exit 1  FAIL: 1 attempt(s) to reach something outside the target during the normal pass (stats.example.invalid). offline-proof s
+control exit: 0
+
+## iryouhi-note-v0.1.3/医療費ノート.html
+ok   original                       exit 0  PASS: No attempt to reach anything outside the target was observed in 2 pass(es) (up to 3210 ms each, startup only), and
+ok   planted-delayed-fetch          exit 1  FAIL: 1 attempt(s) to reach something outside the target during the normal pass (collector.example.invalid). offline-pro
+ok   planted-external-stylesheet    exit 1  FAIL: 1 attempt(s) to reach something outside the target during the normal pass (fonts.example.invalid). offline-proof s
+ok   planted-beacon                 exit 1  FAIL: 1 attempt(s) to reach something outside the target during the normal pass (stats.example.invalid). offline-proof s
+control exit: 0
+
+## kojin-jigyo-note-v0.1.1/個人事業ノート.html
+ok   original                       exit 0  PASS: No attempt to reach anything outside the target was observed in 2 pass(es) (up to 3191 ms each, startup only), and
+ok   planted-delayed-fetch          exit 1  FAIL: 1 attempt(s) to reach something outside the target during the normal pass (collector.example.invalid). offline-pro
+ok   planted-external-stylesheet    exit 1  FAIL: 1 attempt(s) to reach something outside the target during the normal pass (fonts.example.invalid). offline-proof s
+ok   planted-beacon                 exit 1  FAIL: 1 attempt(s) to reach something outside the target during the normal pass (stats.example.invalid). offline-proof s
+control exit: 0
+
+## meisai-note-v0.3.0/明細ノート.html
+ok   original                       exit 0  PASS: No attempt to reach anything outside the target was observed in 2 pass(es) (up to 3181 ms each, startup only), and
+ok   planted-delayed-fetch          exit 1  FAIL: 1 attempt(s) to reach something outside the target during the normal pass (collector.example.invalid). offline-pro
+ok   planted-external-stylesheet    exit 1  FAIL: 1 attempt(s) to reach something outside the target during the normal pass (fonts.example.invalid). offline-proof s
+ok   planted-beacon                 exit 1  FAIL: 1 attempt(s) to reach something outside the target during the normal pass (stats.example.invalid). offline-proof s
+control exit: 0
+
+## nenkin-note-v0.1.2/年金ノート.html
+ok   original                       exit 0  PASS: No attempt to reach anything outside the target was observed in 2 pass(es) (up to 3192 ms each, startup only), and
+ok   planted-delayed-fetch          exit 1  FAIL: 1 attempt(s) to reach something outside the target during the normal pass (collector.example.invalid). offline-pro
+ok   planted-external-stylesheet    exit 1  FAIL: 1 attempt(s) to reach something outside the target during the normal pass (fonts.example.invalid). offline-proof s
+ok   planted-beacon                 exit 1  FAIL: 1 attempt(s) to reach something outside the target during the normal pass (stats.example.invalid). offline-proof s
+control exit: 0
+
+## nenmatsu-note-v0.1.3/年末調整ノート.html
+ok   original                       exit 0  PASS: No attempt to reach anything outside the target was observed in 2 pass(es) (up to 3200 ms each, startup only), and
+ok   planted-delayed-fetch          exit 1  FAIL: 1 attempt(s) to reach something outside the target during the normal pass (collector.example.invalid). offline-pro
+ok   planted-external-stylesheet    exit 1  FAIL: 1 attempt(s) to reach something outside the target during the normal pass (fonts.example.invalid). offline-proof s
+ok   planted-beacon                 exit 1  FAIL: 1 attempt(s) to reach something outside the target during the normal pass (stats.example.invalid). offline-proof s
+control exit: 0
+
+## okuyami-note-v0.1.0/おくやみノート.html
+ok   original                       exit 0  PASS: No attempt to reach anything outside the target was observed in 2 pass(es) (up to 3201 ms each, startup only), and
+ok   planted-delayed-fetch          exit 1  FAIL: 1 attempt(s) to reach something outside the target during the normal pass (collector.example.invalid). offline-pro
+ok   planted-external-stylesheet    exit 1  FAIL: 1 attempt(s) to reach something outside the target during the normal pass (fonts.example.invalid). offline-proof s
+ok   planted-beacon                 exit 1  FAIL: 1 attempt(s) to reach something outside the target during the normal pass (stats.example.invalid). offline-proof s
+control exit: 0
+
+## shinkoku-note-v0.5.2/申告ノート.html
+ok   original                       exit 0  PASS: No attempt to reach anything outside the target was observed in 2 pass(es) (up to 3201 ms each, startup only), and
+ok   planted-delayed-fetch          exit 1  FAIL: 1 attempt(s) to reach something outside the target during the normal pass (collector.example.invalid). offline-pro
+ok   planted-external-stylesheet    exit 1  FAIL: 1 attempt(s) to reach something outside the target during the normal pass (fonts.example.invalid). offline-proof s
+ok   planted-beacon                 exit 1  FAIL: 1 attempt(s) to reach something outside the target during the normal pass (stats.example.invalid). offline-proof s
+control exit: 0
+
+## toban-v0.2.1/toban.html
+ok   original                       exit 0  PASS: No attempt to reach anything outside the target was observed in 2 pass(es) (up to 3067 ms each, startup only), and
+ok   planted-delayed-fetch          exit 1  FAIL: 1 attempt(s) to reach something outside the target during the normal pass (collector.example.invalid). offline-pro
+ok   planted-external-stylesheet    exit 1  FAIL: 1 attempt(s) to reach something outside the target during the normal pass (fonts.example.invalid). offline-proof s
+ok   planted-beacon                 exit 1  FAIL: 1 attempt(s) to reach something outside the target during the normal pass (stats.example.invalid). offline-proof s
+control exit: 0
+
+# done

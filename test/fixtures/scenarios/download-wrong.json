@@ -1,0 +1,17 @@
+{
+  "name": "Wrong expectation",
+  "steps": [
+    {
+      "action": "fill",
+      "selector": "#name",
+      "value": "Hanako"
+    },
+    {
+      "action": "download",
+      "selector": "#export",
+      "expect": {
+        "filename": "*.pdf"
+      }
+    }
+  ]
+}
