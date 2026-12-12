@@ -8,6 +8,16 @@ offline-proof（オフライン・プルーフ）は、1枚のHTMLファイル�
 
 **こんな人向けです。** 「オフラインで動く」「通信しない」「入力した内容がパソコンの外に出ない」と説明しているアプリを公開する人、またはそれを受け取る側で確かめたい人。無料で、MITライセンス（自由に使える利用条件）です。アカウント登録、APIキー、有料サービスはいりません。利用状況を外部へ送る仕組み（テレメトリ）もありません。
 
+## 作り方と担当範囲（Grok Bot）
+
+offline-proof は、xAI の AI アシスタント **Grok Bot**（専用の Linux 作業環境で動きます）を使って作りました。
+
+- **Grok Bot が担当したこと：** `src/` のプログラム、42件の自動テスト（単体・ブラウザのテスト29件と、案内モードのテスト13件）、初心者向けの案内モード（`npm start`）と日英の初心者ガイド、このREADME、Ubuntu・Windows・macOS の GitHub Actions（自動チェック）、[`reports/`](reports/) の検査の実行。
+- **Grok Bot の外で、作者が担当したこと：** 最初の仕様（何をする道具にするか）を書いたこと、公開前の各段階の確認と承認。
+- **使った人について：** 下の検査は、proofgauge が**自分たちの** HTML ファイルに対して行ったものです（社内での試用）。外部の利用者による結果ではなく、外部での導入実績はまだありません。
+
+紹介ページ：[proofgauge.github.io](https://proofgauge.github.io/) ・ GitHub：[github.com/proofgauge](https://github.com/proofgauge) ・ X：[@proofgauge](https://x.com/proofgauge)
+
 ![agent-noentry v0.1.1 のHTMLレポート（PASS）](docs/report-screenshot.png)
 
 *offline-proof 0.1.0 が agent-noentry v0.1.1 を実際に調べたレポートです（[HTMLレポート全文](reports/agent-noentry/report.html)）。*
@@ -62,7 +72,7 @@ npm（JavaScriptの部品を配る公開カタログ）には、まだ登録し�
 
 ## 実際の検査結果（proofgaugeのオフラインツール）
 
-proofgaugeが公開している1ファイル型のツール11本を、2026年12月12日（日本時間）に offline-proof 0.1.0、Linux上のChromium 160.0.8195.19で調べました。どのツールでも、ボタン操作の手順（シナリオ）を付けています。
+proofgaugeが公開している1ファイル型のHTMLファイル11本（ツール10本と、agent-noentry の手引き1本）を、2026年12月12日（日本時間）に offline-proof 0.1.0、Linux上のChromium 160.0.8195.19で調べました。どのツールでも、ボタン操作の手順（シナリオ）を付けています。
 
 | ツール | 操作の手順 | 判定 |
 |---|---|---|

@@ -4,6 +4,16 @@
 
 It is for people who publish or review apps that promise "works offline", "no network", or "your data never leaves this computer": small tools, single-file HTML apps, PWAs built locally, internal tools. It is free, MIT licensed, needs no account, no API key and no paid service, and sends no telemetry.
 
+## How this was built (Grok Bot scope)
+
+offline-proof was built with **Grok Bot**, xAI's AI assistant, working in its own Linux workspace.
+
+- **Done by Grok Bot:** the code in `src/`, the 42 automated tests (29 unit and browser tests plus 13 guided-mode tests), the beginner guided mode (`npm start`) and the beginner guides in English and Japanese, these READMEs, the GitHub Actions CI on Ubuntu, Windows and macOS, and the audit runs in [`reports/`](reports/).
+- **Done by the project owner, outside Grok Bot:** the first written specification of what the tool should do, and the review and approval of each step before it was published.
+- **Who has used it so far:** the audits below were run by us on **our own** proofgauge HTML files (internal testing, sometimes called "dogfooding"). They are not reports from outside users, and we have no outside adoption to report.
+
+Project home: [proofgauge.github.io](https://proofgauge.github.io/) · GitHub: [github.com/proofgauge](https://github.com/proofgauge) · X: [@proofgauge](https://x.com/proofgauge)
+
 ![HTML report of agent-noentry v0.1.1: PASS](docs/report-screenshot.png)
 
 *A real report produced by offline-proof 0.1.0 for [agent-noentry v0.1.1](https://github.com/proofgauge/agent-noentry) ([full HTML report](reports/agent-noentry/report.html)).*
@@ -68,7 +78,7 @@ Every report records the **SHA-256** of the audited file (a fingerprint that cha
 
 ## Real results: proofgauge offline tools
 
-All 11 published single-file tools of proofgauge were audited on 2026-12-12 (JST) with offline-proof 0.1.0, Chromium 160.0.8195.19 on Linux, with an operation scenario for each tool. All 11 reports are in [`reports/`](reports/).
+All 11 published single-file HTML files of proofgauge (10 tools plus the agent-noentry guide) were audited on 2026-12-12 (JST) with offline-proof 0.1.0, Chromium 160.0.8195.19 on Linux, with an operation scenario for each tool. All 11 reports are in [`reports/`](reports/).
 
 | Tool (release file) | Scenario | Steps OK (normal / offline) | Downloads | Verdict |
 |---|---|---|---|---|
