@@ -12,7 +12,15 @@ offline-proof（オフライン・プルーフ）は、1枚のHTMLファイル�
 
 *offline-proof 0.1.0 が agent-noentry v0.1.1 を実際に調べたレポートです（[HTMLレポート全文](reports/agent-noentry/report.html)）。*
 
-## 3ステップで始める
+## 自分に合う進め方を選ぶ
+
+| | **初心者版** | **プロ版 / CI** |
+|---|---|---|
+| 向いている人 | とにかく答えがほしい人。Gitもプログラミングも不要です。 | 開発者、レビューする人、CI（自動チェック）を組む人。 |
+| 使い方 | `npm start` で案内モードが開き、3つの質問（どのファイルか、操作手順、保存先）に答えるだけ。結果はやさしい言葉で表示されます。 | 1行のコマンド `node dist/cli.js ./index.html --report all`。`--scenario`、終了コード 0/1/2/3、GitHub Actionsにも対応します。 |
+| 読むもの | **[初心者ガイド](docs/beginner-ja.md)**（ZIPのダウンロード、Node.jsの導入、`npm start`） | 下の各項目、[シナリオ](docs/scenario.md)、[CIでの使い方（英語）](README.md#use-in-ci) |
+
+## プロ版 / CI：3ステップで始める
 
 Node.js 20以上が必要です。Node.js は、ブラウザの外でJavaScriptを動かすためのソフトです。Google ChromeかMicrosoft Edgeが入っていれば、それを使えます。
 
@@ -33,6 +41,8 @@ Node.js 20以上が必要です。Node.js は、ブラウザの外でJavaScript�
    ```
 
 結果は `offline-proof-report/report.html` をブラウザで開くと見られます。
+
+質問に答えるだけで進めたい場合は、`npm install` のあとに `npm start` を実行してください（案内モードが始まります。`--lang ja` を付けると言語の質問を省けます）。
 
 npm（JavaScriptの部品を配る公開カタログ）には、まだ登録していません。登録後は `npx offline-proof ./index.html` でも同じように動く想定です。それまでは上の `node dist/cli.js` を使ってください。
 

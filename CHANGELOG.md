@@ -17,5 +17,7 @@ First release.
 - Records the SHA-256 of the audited file, browser and runtime versions, and the conditions of the run.
 - Removes query strings, request bodies, typed values, e-mail addresses and download contents from reports.
 - Notes when the page's own Content Security Policy refused an inline script, so the reader knows that code did not run.
+- Guided mode for beginners (`npm start`, `--interactive` / `-i`, `--lang en|ja`): asks 3 questions, runs the full audit with all reports, and explains the verdict in plain words.
+- Beginner guides in English and Japanese (`docs/beginner-en.md`, `docs/beginner-ja.md`) that need no Git, and a Beginner / Pro entry choice at the top of both READMEs.
 - Reports for 11 proofgauge offline tools, and a planted-fault control run, in `reports/`.
 - Not published to npm.

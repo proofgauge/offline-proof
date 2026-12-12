@@ -36,8 +36,9 @@
   },
   "scripts": {
     "build": "tsc -p tsconfig.json",
+    "start": "node dist/cli.js --interactive",
     "prepare": "tsc -p tsconfig.json",
-    "test": "npm run build && node --test --test-concurrency=1 test/unit.test.mjs test/e2e.test.mjs",
+    "test": "npm run build && node --test --test-concurrency=1 test/unit.test.mjs test/e2e.test.mjs test/interactive.test.mjs",
     "browsers": "playwright-core install chromium-headless-shell"
   },
   "keywords": [

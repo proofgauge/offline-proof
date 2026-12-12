@@ -8,6 +8,7 @@ import { DISCLAIMER_EN } from './disclaimer.js';
 import { consoleSummary, exitCode, toBadge, toHtml, toJson, toMarkdown } from './report.js';
 import { redactHome } from './sanitize.js';
 import { UsageError } from './target.js';
+import { collect, plainSummary, type Lang } from './interactive.js';
 import type { AuditOptions, PassMode, ReportFormat } from './types.js';
 import { VERSION } from './version.js';
 
@@ -47,6 +48,8 @@ const HELP = [
   '  --strict               Treat warnings as failures',
   '  --headed               Show the browser window',
   '  --quiet                Print only the verdict line',
+  '  -i, --interactive      Guided mode for beginners: asks 3 questions, then runs everything (same as npm start)',
+  '  --lang <en|ja>         Language of guided mode (otherwise it asks)',
   '  -h, --help             Show this help',
   '  -v, --version          Show the version',
   '',
@@ -130,6 +133,40 @@ export function parseArgs(argv: string[]): Parsed | 'help' | 'version' {
 }
 
 export async function main(argv: string[]): Promise<number> {
+  const guided = splitGuided(argv);
+  if (guided) return runGuided(guided.lang, guided.rest);
+  return mainCore(argv);
+}
+
+/** Pulls out -i / --interactive / --lang. Returns null when guided mode was not asked for. */
+function splitGuided(argv: string[]): { lang?: Lang; rest: string[] } | null {
+  let on = false;
+  let lang: Lang | undefined;
+  const rest: string[] = [];
+  for (let i = 0; i < argv.length; i++) {
+    const a = argv[i];
+    if (a === '-i' || a === '--interactive') on = true;
+    else if (a === '--lang' || a.startsWith('--lang=')) {
+      const v = a === '--lang' ? argv[++i] : a.slice(7);
+      if (v !== 'en' && v !== 'ja') { process.stderr.write('offline-proof: --lang accepts en or ja.\n'); lang = undefined; on = true; rest.push('--bad-lang'); }
+      else lang = v;
+    } else rest.push(a);
+  }
+  return on ? { lang, rest } : null;
+}
+
+async function runGuided(lang: Lang | undefined, rest: string[]): Promise<number> {
+  if (rest.includes('--bad-lang')) return 3;
+  if (rest.includes('-h') || rest.includes('--help')) return mainCore(['--help']);
+  const got = await collect({ input: process.stdin, output: process.stdout }, lang);
+  if (typeof got === 'number') return got;
+  process.stdout.write('\n' + (got.lang === 'ja' ? '調べています。数秒かかります...' : 'Checking now. This takes a few seconds...') + '\n\n');
+  const code = await mainCore([...got.args, ...rest]);
+  process.stdout.write(plainSummary(got.lang, code, got.outDir) + '\n');
+  return code;
+}
+
+async function mainCore(argv: string[]): Promise<number> {
   let parsed: ReturnType<typeof parseArgs>;
   try {
     parsed = parseArgs(argv);

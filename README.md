@@ -8,7 +8,15 @@ It is for people who publish or review apps that promise "works offline", "no ne
 
 *A real report produced by offline-proof 0.1.0 for [agent-noentry v0.1.1](https://github.com/proofgauge/agent-noentry) ([full HTML report](reports/agent-noentry/report.html)).*
 
-## Start in 3 steps
+## Choose your track
+
+| | **Beginner** | **Pro / CI** |
+|---|---|---|
+| For | Anyone who just wants an answer. No Git, no programming. | Developers, reviewers, CI pipelines. |
+| How | `npm start` opens a guided wizard that asks 3 questions (which file, optional scenario, where to save) and prints the verdict in plain words. | One command: `node dist/cli.js ./index.html --report all`, plus `--scenario`, exit codes 0/1/2/3, GitHub Actions. |
+| Read | **[Beginner guide](docs/beginner-en.md)** (download the ZIP, install Node.js, run `npm start`) | The sections below, [scenarios](docs/scenario.md) and [Use in CI](#use-in-ci) |
+
+## Pro / CI: start in 3 steps
 
 You need **Node.js** 20 or newer (Node.js is the program that runs JavaScript outside a browser) and a Chromium-based browser. **Chromium** is the open-source browser that Chrome and Edge are built on. If Google Chrome or Microsoft Edge is already installed, offline-proof can use it.
 
@@ -21,6 +29,8 @@ node dist/cli.js ./path/to/index.html --report all
 ```
 
 Then open `offline-proof-report/report.html`.
+
+Prefer questions to options? After `npm install`, run `npm start` for the guided wizard (add `--lang en` or `--lang ja` to skip the language question).
 
 Once the package is on npm, the same check will be:
 
