@@ -276,7 +276,7 @@ export async function runPass(browser: Browser, cfg: PassConfig): Promise<PassOu
   return { result: r, deps, outboundLinks };
 }
 
-async function runStep(page: Page, s: Step, cfg: PassConfig): Promise<void> {
+export async function runStep(page: Page, s: Step, cfg: PassConfig): Promise<void> {
   const to = 'timeoutMs' in s && s.timeoutMs ? s.timeoutMs : 10000;
   switch (s.action) {
     case 'click': await page.locator(s.selector).first().click({ timeout: to }); return;

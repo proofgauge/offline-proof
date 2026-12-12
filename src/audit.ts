@@ -19,7 +19,7 @@ const BASE_ARGS = [
 /** Belt and braces for stub/offline passes: the browser cannot resolve any host name except localhost. */
 const DNS_BLOCK = '--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE localhost, EXCLUDE 127.0.0.1';
 
-async function launch(o: AuditOptions, dnsBlock: boolean): Promise<{ browser: Browser; label: string }> {
+export async function launch(o: AuditOptions, dnsBlock: boolean): Promise<{ browser: Browser; label: string }> {
   const args = dnsBlock ? [...BASE_ARGS, DNS_BLOCK] : [...BASE_ARGS];
   const tries: { channel?: string; executablePath?: string; label: string }[] = o.executablePath
     ? [{ executablePath: o.executablePath, label: 'custom executable' }]
@@ -127,7 +127,7 @@ function dedupeDeps(raw: RawDep[], localOrigin: string): DeclaredDependency[] {
   return out;
 }
 
-function playwrightVersion(): string {
+export function playwrightVersion(): string {
   try {
     const req = createRequire(import.meta.url);
     return String(req('playwright-core/package.json').version || '');

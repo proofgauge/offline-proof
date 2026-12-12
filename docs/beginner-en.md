@@ -66,6 +66,8 @@ offline-proof asks a few questions. Press Enter to accept the answer shown in [b
 
 Wait a few seconds. offline-proof prints the result in plain words and the exact location of the report.
 
+**Checking a live website instead (new in 0.2.0).** At question 2, paste the website's address (for example `https://example.com/tool`) instead of a file. offline-proof asks whether you own the site or have permission to test it (type `y`), and where to save the report. It then types a made-up test sentence into the page and watches whether the page sends it anywhere. Nothing real is used, and nothing is actually sent. Type `demo` at question 2 to try it safely first. More: [live-site-en.md](live-site-en.md).
+
 ## Step 6. Read the result
 
 Open the file `offline-proof-report/report.html` by double-clicking it. It opens in your browser.
@@ -98,4 +100,5 @@ Only check pages you own or have permission to test.
 ## Next steps
 
 - Want to click through buttons, type sample input and check file output? See [scenario.md](scenario.md).
+- Want to check a live website that says it never uploads your data? See [live-site-en.md](live-site-en.md).
 - Want to run the check automatically on every change? See "Use in CI" in the [README](../README.md).

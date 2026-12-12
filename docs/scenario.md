@@ -52,3 +52,24 @@ Any step can set `timeoutMs`.
 - If a download does not start, the download step times out and the run is INCONCLUSIVE.
 
 Real examples used for the proofgauge tools are in [`reports/scenarios/`](../reports/scenarios/).
+
+## Live website mode (`--url`): canary placeholders
+
+In [`--url` mode](live-site-en.md), a scenario can use the generated test data instead of fixed values:
+
+- `"value": "{{canary}}"` in a `fill` step types the made-up test sentence (`{{canary:json}}`, `{{canary:csv}}` and the other formats choose its shape).
+- `"file": "{{canaryFile}}"` in an `upload` step picks a tiny made-up test file (`{{canaryFile:png}}`, `:pdf`, `:csv`, `:json`, `:txt`).
+
+The scenario must use at least one of these, because offline-proof can only watch for test data it generated itself.
+
+```json
+{
+  "name": "Paste the test sentence and convert",
+  "steps": [
+    { "action": "fill", "selector": "#input", "value": "{{canary}}" },
+    { "action": "click", "selector": "#convert" }
+  ]
+}
+```
+
+The judgement of a `--url` run uses the canary results above, not the normal/offline comparison of local checks.

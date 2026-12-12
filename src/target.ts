@@ -75,7 +75,8 @@ export async function resolveTarget(input: string, opts: { entry?: string; serve
     if (u.protocol !== 'http:' && u.protocol !== 'https:') throw new UsageError('Only http:// or https:// URLs are supported.');
     if (!isLocalUrlHost(u.hostname)) {
       throw new UsageError('offline-proof only inspects local targets (a file, a folder, or a localhost / 127.0.0.1 URL). ' +
-        'Remote sites are refused on purpose: only audit apps you own or have permission to test, and run them locally.');
+        'Remote sites are refused on purpose: only audit apps you own or have permission to test, and run them locally. ' +
+        'To check whether a live website sends what you type, use: offline-proof --url ' + shown + '');
     }
     return {
       info: {

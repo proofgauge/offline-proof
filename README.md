@@ -2,13 +2,15 @@
 
 **Does your "offline" web app really stay offline?** offline-proof opens a single HTML file, a local folder, or a local web app in a real browser (Chromium), runs it once normally and once with the network switched off, and writes down every attempt the page makes to reach anything outside itself. You get a report that someone else can re-run and check.
 
+New in 0.2.0: it can also check a **live website** that says it never uploads what you type ([`--url`, below](#check-a-live-website-new-in-020)).
+
 It is for people who publish or review apps that promise "works offline", "no network", or "your data never leaves this computer": small tools, single-file HTML apps, PWAs built locally, internal tools. It is free, MIT licensed, needs no account, no API key and no paid service, and sends no telemetry.
 
 ## How this was built (Grok Bot scope)
 
 offline-proof was built with **Grok Bot**, xAI's AI assistant, working in its own Linux workspace.
 
-- **Done by Grok Bot:** the code in `src/`, the 42 automated tests (29 unit and browser tests plus 13 guided-mode tests), the beginner guided mode (`npm start`) and the beginner guides in English and Japanese, these READMEs, the GitHub Actions CI on Ubuntu, Windows and macOS, and the audit runs in [`reports/`](reports/).
+- **Done by Grok Bot:** the code in `src/`, the 115 automated tests (42 for local files: 29 unit and browser tests plus 13 guided-mode tests; 73 for the live website mode: 16 unit, 48 practice-site, 4 compatibility and 5 guided-mode tests), the beginner guided mode (`npm start`) and the beginner guides in English and Japanese, these READMEs, the GitHub Actions CI on Ubuntu, Windows and macOS, and the audit runs in [`reports/`](reports/).
 - **Done by the project owner, outside Grok Bot:** the first written specification of what the tool should do, and the review and approval of each step before it was published.
 - **Who has used it so far:** the audits below were run by us on **our own** proofgauge HTML files (internal testing, sometimes called "dogfooding"). They are not reports from outside users, and we have no outside adoption to report.
 
@@ -24,6 +26,7 @@ Project home: [proofgauge.github.io](https://proofgauge.github.io/) · GitHub: [
 |---|---|---|
 | For | Anyone who just wants an answer. No Git, no programming. | Developers, reviewers, CI pipelines. |
 | How | `npm start` opens a guided wizard that asks 3 questions (which file, optional scenario, where to save) and prints the verdict in plain words. | One command: `node dist/cli.js ./index.html --report all`, plus `--scenario`, exit codes 0/1/2/3, GitHub Actions. |
+| Live website | `npm start`, then paste the website address at step 1 (type `demo` to practise first). | `node dist/cli.js --url https://... --report all`, exit codes 0/1/2/3/4. [Guide](docs/live-site-en.md) |
 | Read | **[Beginner guide](docs/beginner-en.md)** (download the ZIP, install Node.js, run `npm start`) | The sections below, [scenarios](docs/scenario.md) and [Use in CI](#use-in-ci) |
 
 ## Pro / CI: start in 3 steps
@@ -50,7 +53,7 @@ npx offline-proof ./index.html --report html
 npx offline-proof ./index.html --scenario test.json
 ```
 
-**npm** is the public catalogue of JavaScript packages, and **npx** runs a package from it. offline-proof 0.1.0 is **not published to npm yet**, so until then use the local commands above (`node dist/cli.js ...`). They do exactly the same thing.
+**npm** is the public catalogue of JavaScript packages, and **npx** runs a package from it. offline-proof 0.2.0 is **not published to npm yet**, so until then use the local commands above (`node dist/cli.js ...`). They do exactly the same thing.
 
 Other targets:
 
@@ -59,7 +62,24 @@ node dist/cli.js ./dist                      # a folder; opens index.html (or --
 node dist/cli.js http://localhost:3000/      # a local server you started yourself
 ```
 
-Only `localhost` / `127.0.0.1` URLs are accepted. Remote websites are refused.
+Only `localhost` / `127.0.0.1` URLs are accepted here. Remote websites are refused; to check a live website, use `--url` (next section).
+
+## Check a live website (new in 0.2.0)
+
+Many web tools say "runs in your browser, nothing is uploaded". `--url` checks that claim on the live site with a **canary**: a made-up test sentence (and a tiny made-up test file for file tools) carrying a random code. offline-proof types it in, presses at most one safe button such as "Convert", and searches everything the page tries to send for that code, also when it is base64, hex, compressed, inside JSON or only hashed.
+
+```sh
+node dist/cli.js --demo                               # safe self-test on built-in practice sites, no internet
+node dist/cli.js --url https://example.com/tool       # a site you own or may test
+```
+
+- **Phase A (page load)** is listed for information only: every site loads its own files.
+- **Phase B (after the test data is entered)** decides the result: NO_CANARY_LEAK (0), CANARY_LEAKED (1), INCONCLUSIVE (2, never a pass), POST_INPUT_NETWORK_ACTIVITY (4, or 1 with `--strict`).
+- By default (`--forward hold`) data-carrying requests after input are stopped inside the browser, so nothing is actually sent.
+- Private-network and cloud-metadata addresses are refused. Logins and robot checks: `--assist` (you do the steps in a visible browser) or `--scenario` with `{{canary}}`.
+
+Guide, options and the honest "what this test cannot see" list: [docs/live-site-en.md](docs/live-site-en.md).
+
 
 ## What you get
 
@@ -144,6 +164,8 @@ Actions: `click`, `dblclick`, `hover`, `check`, `uncheck`, `fill`, `select`, `pr
 
 The step fails the job on FAIL (1), INCONCLUSIVE (2), or a usage error (3). `--strict` also fails on warnings.
 
+Add `- run: node dist/cli.js --demo` to confirm that live-website detection works on the runner (it uses only built-in practice sites).
+
 ## How it differs from existing tools
 
 | Tool | What it does | Difference |
@@ -192,4 +214,4 @@ See [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md) and [CHANGELO
 
 ## Disclaimer
 
-offline-proof is provided "as is", without warranty of any kind. Nothing is absolute: browsers, web technology and rules change, and the behaviors this tool relies on can change too. A PASS covers only what was observed in that run. The author accepts no liability for any damage, data loss, leaked API keys or other secrets, or any resulting claims.
+offline-proof is provided "as is", without warranty of any kind. Nothing is absolute: browsers, web technology and rules change, and the behaviors this tool relies on can change too. A PASS covers only what was observed in that run. Only test websites you own or have permission to test, and only with the synthetic test data offline-proof generates. The author accepts no liability for any damage, data loss, leaked API keys or other secrets, or any resulting claims.

@@ -8,9 +8,10 @@ import { DISCLAIMER_EN } from './disclaimer.js';
 import { consoleSummary, exitCode, toBadge, toHtml, toJson, toMarkdown } from './report.js';
 import { redactHome } from './sanitize.js';
 import { UsageError } from './target.js';
-import { collect, plainSummary, type Lang } from './interactive.js';
+import { askYesNo, collect, plainSummary, urlPlainSummary, type Lang } from './interactive.js';
 import type { AuditOptions, PassMode, ReportFormat } from './types.js';
 import { VERSION } from './version.js';
+import { isUrlMode, lastUrlResult, mainUrl } from './url/cli.js';
 
 const HELP = [
   'offline-proof ' + VERSION,
@@ -52,6 +53,10 @@ const HELP = [
   '  --lang <en|ja>         Language of guided mode (otherwise it asks)',
   '  -h, --help             Show this help',
   '  -v, --version          Show the version',
+  '',
+  'Live website mode (new in 0.2.0): does a "runs in your browser" site really keep your text?',
+  '  --url <https://...>    Enter a made-up test sentence / test file and watch whether the page sends it anywhere',
+  '  --demo                 Self-test on built-in practice sites (no internet). See: offline-proof --url --help',
   '',
   'Exit codes: 0 = PASS, 1 = FAIL, 2 = INCONCLUSIVE (could not finish; never a pass), 3 = usage or configuration error.',
   '',
@@ -160,6 +165,25 @@ async function runGuided(lang: Lang | undefined, rest: string[]): Promise<number
   if (rest.includes('-h') || rest.includes('--help')) return mainCore(['--help']);
   const got = await collect({ input: process.stdin, output: process.stdout }, lang);
   if (typeof got === 'number') return got;
+  if (got.mode === 'demo') return mainUrl(got.args);
+  if (got.mode === 'url') {
+    process.stdout.write('\n');
+    const args = [...got.args, ...rest];
+    const code = await mainUrl(args, true);
+    let hint: string | undefined;
+    // Offer --assist only when a person doing the steps could change the result (not for a page that did not load).
+    if (code === 2 && !rest.includes('--assist') && /\/ (NO_INPUT_FOUND|LOGIN_WALL|BOT_CHALLENGE|NO_REACTION|INPUT_NOT_ACCEPTED|NO_FILE_INPUT|UNSUPPORTED_FILE_TYPE)\b/.test(lastUrlResult)) {
+      const again = process.stdin.isTTY && process.stdout.isTTY ? await askYesNo({ input: process.stdin, output: process.stdout }, got.lang) : false;
+      if (again) {
+        const code2 = await mainUrl([...args, '--assist'], true);
+        process.stdout.write(urlPlainSummary(got.lang, code2, got.outDir) + '\n');
+        return code2;
+      }
+      hint = 'offline-proof ' + args.map((a) => (/[\s"']/.test(a) ? JSON.stringify(a) : a)).join(' ') + ' --assist';
+    }
+    process.stdout.write(urlPlainSummary(got.lang, code, got.outDir, hint) + '\n');
+    return code;
+  }
   process.stdout.write('\n' + (got.lang === 'ja' ? '調べています。数秒かかります...' : 'Checking now. This takes a few seconds...') + '\n\n');
   const code = await mainCore([...got.args, ...rest]);
   process.stdout.write(plainSummary(got.lang, code, got.outDir) + '\n');
@@ -167,6 +191,7 @@ async function runGuided(lang: Lang | undefined, rest: string[]): Promise<number
 }
 
 async function mainCore(argv: string[]): Promise<number> {
+  if (isUrlMode(argv)) return mainUrl(argv);
   let parsed: ReturnType<typeof parseArgs>;
   try {
     parsed = parseArgs(argv);

@@ -1,0 +1,45 @@
+offline-proof 0.1.0
+Checks in a real browser whether an "offline" / "no network" web app really works without reaching anything outside itself,
+and writes a report others can reproduce.
+
+Usage:
+  offline-proof <target> [options]
+
+  <target>   a single .html file, a folder (opens index.html), or a local URL (http://localhost:PORT/ or http://127.0.0.1:PORT/)
+
+Examples:
+  npx offline-proof ./index.html
+  npx offline-proof ./index.html --report html
+  npx offline-proof ./index.html --scenario test.json
+  npx offline-proof ./dist --entry app.html --report all --badge offline-proof.svg
+
+Options:
+  --report <list>        json, md, html or all (comma separated). Default: json,md. report.json is always written.
+  --out <dir>            Where reports go. Default: ./offline-proof-report
+  --scenario <file>      JSON file with steps to perform (click, fill, upload, download ...). See docs/scenario.md
+  --wait <ms>            How long to watch after load and after the last step. Default: 3000
+  --settle <ms>          How long to watch after each step. Default: 500
+  --timeout <ms>         Page load timeout. Default: 30000
+  --entry <file>         Entry page when the target is a folder. Default: index.html
+  --serve                Open a single file through a temporary 127.0.0.1 server instead of file://
+  --passes <list>        normal,offline (default), or just offline / normal
+  --online <stub|live>   Normal pass: stub (default) answers outside requests locally so nothing leaves this machine;
+                         live lets them really go out (only for your own app).
+  --service-workers <block|allow>  Default: block
+  --browser <chromium|chrome|msedge>  Default: chromium (falls back to installed Chrome / Edge)
+  --executable-path <path>  Use this Chromium-based browser binary
+  --badge <file.svg>     Also write the verdict badge here (badge.svg is always written to --out)
+  --screenshot           Save a screenshot of each pass into --out
+  --strict               Treat warnings as failures
+  --headed               Show the browser window
+  --quiet                Print only the verdict line
+  -i, --interactive      Guided mode for beginners: asks 3 questions, then runs everything (same as npm start)
+  --lang <en|ja>         Language of guided mode (otherwise it asks)
+  -h, --help             Show this help
+  -v, --version          Show the version
+
+Exit codes: 0 = PASS, 1 = FAIL, 2 = INCONCLUSIVE (could not finish; never a pass), 3 = usage or configuration error.
+
+Only audit apps you own or have permission to test. Reports never contain request bodies, query strings, typed values or file contents.
+
+Disclaimer: offline-proof is provided "as is", without warranty of any kind. Nothing is absolute: browsers, web technology and rules change, and the browser behaviors this tool relies on can change too. A PASS covers only what was observed in this run. The author accepts no liability for any damage, data loss, leaked API keys or other secrets, or any resulting claims.

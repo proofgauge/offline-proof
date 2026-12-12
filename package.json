@@ -1,6 +1,6 @@
 {
   "name": "offline-proof",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "dependencies": {
     "playwright-core": "^1.66.0"
   },
@@ -8,7 +8,7 @@
     "@types/node": "^22.20.8",
     "typescript": "^5.9.3"
   },
-  "description": "Check in a real browser whether an 'offline' web app really makes no network requests, and get a reproducible PASS / FAIL / INCONCLUSIVE report.",
+  "description": "Check in a real browser whether an 'offline' web app really makes no network requests, or whether a live 'runs in your browser' website really keeps your text and files (canary watch). Reproducible PASS / FAIL / INCONCLUSIVE reports.",
   "license": "MIT",
   "type": "module",
   "bin": {
@@ -38,7 +38,7 @@
     "build": "tsc -p tsconfig.json",
     "start": "node dist/cli.js --interactive",
     "prepare": "tsc -p tsconfig.json",
-    "test": "npm run build && node --test --test-concurrency=1 test/unit.test.mjs test/e2e.test.mjs test/interactive.test.mjs",
+    "test": "npm run build && node --test --test-concurrency=1 test/unit.test.mjs test/e2e.test.mjs test/interactive.test.mjs test/url-unit.test.mjs test/url-contract.test.mjs test/url-e2e.test.mjs test/url-interactive.test.mjs",
     "browsers": "playwright-core install chromium-headless-shell"
   },
   "keywords": [
@@ -49,7 +49,9 @@
     "playwright",
     "single-file",
     "html",
-    "ci"
+    "ci",
+    "canary",
+    "data-leak"
   ],
   "repository": {
     "type": "git",

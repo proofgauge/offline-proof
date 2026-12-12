@@ -17,7 +17,7 @@ const T = {
       'It asks 3 short questions. Press Enter to accept the answer shown in [brackets].',
       'Only check pages you own or have permission to test.',
     ],
-    q1: 'Step 1/3. Which HTML file (or folder) should be checked?\n  Drag the file into this window, or paste its path, then press Enter.\n  > ',
+    q1: 'Step 1/3. Which HTML file (or folder) should be checked?\n  Drag the file into this window, or paste its path, then press Enter.\n  New: to test a live website, paste its address (https://...). Type demo for a safe practice run.\n  > ',
     q2: 'Step 2/3. Optional: a scenario file (JSON) that clicks buttons for you. Press Enter to skip.\n  > ',
     q3: 'Step 3/3. Where should the report go? [./offline-proof-report]\n  > ',
     missing: (p: string) => 'Cannot find: ' + p + '\n  Check the path and try again.',
@@ -33,6 +33,21 @@ const T = {
     report: 'Open this file in your browser to read the report:',
     folder: 'All report files are in:',
     exit: 'Exit code',
+    urlIntro: [
+      'Live website check ("canary watch"): offline-proof opens the page, types a made-up test sentence',
+      '(and, if the page takes files, a tiny made-up test file), and watches whether the page sends it anywhere.',
+      'Requests that could carry the test data are stopped inside the browser, so nothing is actually sent.',
+    ],
+    urlQ2: 'Step 2/3. Do you own this website, or do you have permission to test it? [y/N]\n  > ',
+    urlNo: 'OK. Nothing was checked. Only test websites you own or have permission to test.',
+    urlQ3: 'Step 3/3. Where should the report go? [./offline-proof-report]\n  > ',
+    urlRunning: 'Checking the website now. This takes about 20 seconds...',
+    url0: 'NO LEAK SEEN: the test data was not found in anything the page sent, and nothing else was sent after typing. (This covers only what was tried in this run.)',
+    url1: 'LEAK: the page sent the made-up test data somewhere. Real text typed into this page could be sent the same way. Open the report to see where.',
+    url2: 'INCONCLUSIVE: the check could not be finished (for example no text box, a login, or a robot check). This is NOT a pass. The report says why.',
+    url4: 'CHECK NEEDED: the test data was not found, but the page sent something after typing (it may be encrypted). This is NOT a pass. The report lists each request.',
+    assistAsk: 'Try again with a visible browser where YOU do the steps (log in, click, paste)? [y/N]\n  > ',
+    assistCmd: 'To try again with a visible browser where you do the steps yourself, run:',
   },
   ja: {
     title: 'offline-proof ガイドモード',
@@ -41,7 +56,7 @@ const T = {
       '質問は3つだけです。[かっこ] の答えでよければ、そのままEnterを押してください。',
       '調べてよいのは、自分のものか、許可をもらったページだけです。',
     ],
-    q1: 'ステップ1/3　調べるHTMLファイル（またはフォルダ）はどれですか？\n  ファイルをこの画面にドラッグするか、場所（パス）を貼り付けて、Enterを押してください。\n  > ',
+    q1: 'ステップ1/3　調べるHTMLファイル（またはフォルダ）はどれですか？\n  ファイルをこの画面にドラッグするか、場所（パス）を貼り付けて、Enterを押してください。\n  新機能：公開中のWebサイトを調べるときは、そのアドレス（https://...）を貼り付けます。安全な練習は demo と入力します。\n  > ',
     q2: 'ステップ2/3　任意：ボタン操作などを自動で行う「操作手順ファイル（JSON）」があれば指定します。なければEnterで飛ばせます。\n  > ',
     q3: 'ステップ3/3　結果の保存先フォルダ [./offline-proof-report]\n  > ',
     missing: (p: string) => '見つかりません：' + p + '\n  場所（パス）を確かめて、もう一度入力してください。',
@@ -57,6 +72,20 @@ const T = {
     report: 'このファイルをブラウザで開くと、レポートが読めます：',
     folder: 'レポート一式の保存先：',
     exit: '終了コード',
+    urlIntro: [
+      '公開中のWebサイトの検査（「カナリア見張り」）：ページを開き、作り物のテスト文（ファイルを受け付けるページなら小さな作り物のテストファイルも）を入れて、',
+      'ページがそれをどこかへ送らないかを見張ります。テストデータを運びそうな通信はブラウザの中で止めるので、実際には何も送られません。',
+    ],
+    urlQ2: 'ステップ2/3　このWebサイトはあなたのものですか？または調べる許可を得ていますか？ [y/N]\n  > ',
+    urlNo: '何も調べずに終了しました。調べてよいのは、自分のサイトか、許可を得たサイトだけです。',
+    urlQ3: 'ステップ3/3　結果の保存先フォルダ [./offline-proof-report]\n  > ',
+    urlRunning: 'Webサイトを調べています。20秒ほどかかります...',
+    url0: '漏れは見つかりませんでした：ページが送った通信にテストデータはなく、入力後に送られたものもありませんでした。（今回試した範囲だけの結果です。）',
+    url1: '漏れあり：ページが作り物のテストデータをどこかへ送りました。このページに入れた本物の文章も同じように送られる可能性があります。送り先はレポートに書いてあります。',
+    url2: '判定不能：検査を最後までできませんでした（入力欄がない、ログインが必要、ロボット確認が出た、など）。合格ではありません。理由はレポートに書いてあります。',
+    url4: '要確認：テストデータは見つかりませんでしたが、入力後にページが何かを送りました（暗号化されている可能性があります）。合格ではありません。通信の一覧はレポートにあります。',
+    assistAsk: 'ブラウザを画面に出して、あなた自身が操作（ログイン・クリック・貼り付け）する方法でもう一度試しますか？ [y/N]\n  > ',
+    assistCmd: 'ブラウザを画面に出して自分で操作する方法で試すには、次を実行します：',
   },
 } as const;
 
@@ -94,7 +123,15 @@ class Lines {
 async function exists(p: string): Promise<boolean> { try { await fs.access(p); return true; } catch { return false; } }
 const isLocalUrl = (s: string) => /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?(\/|$)/i.test(s);
 
-export interface InteractiveResult { lang: Lang; args: string[]; outDir: string }
+export interface InteractiveResult { lang: Lang; args: string[]; outDir: string; mode: 'local' | 'url' | 'demo' }
+
+/** A web address that is not one of the local ones the file check handles. A bare "example.com/tool" counts too. */
+export function asWebsite(s: string): string | null {
+  if (isLocalUrl(s)) return null;
+  if (/^https?:\/\/[^\s/]+/i.test(s)) return s;
+  if (/^(www\.)?[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z]{2,}(:\d+)?(\/\S*)?$/i.test(s) && !/\.(html?|xhtml|svg)$/i.test(s)) return 'https://' + s;
+  return null;
+}
 
 /**
  * Asks the questions. Returns the arguments to hand to the normal command line,
@@ -120,7 +157,10 @@ export async function collect(io: InteractiveIO, lang: Lang | undefined): Promis
       const a = await lines.ask(t.q1);
       if (a === null) { out('\n' + t.noInput); return 3; }
       const p = cleanPath(a);
+      if (/^\s*(demo|デモ)\s*$/i.test(p)) return { lang, args: ['--demo', '--lang', lang], outDir: '', mode: 'demo' };
       if (p && (isLocalUrl(p) || (await exists(path.resolve(p))))) { target = p; break; }
+      const site = p ? asWebsite(p) : null;
+      if (site) return await collectUrl(lines, out, lang, site);
       out(p ? t.missing(p) : t.missing('(empty)'));
       if (tries === 2) { out(t.tooMany); return 3; }
     }
@@ -141,10 +181,42 @@ export async function collect(io: InteractiveIO, lang: Lang | undefined): Promis
 
     const args = [target, '--report', 'all', '--out', outDir];
     if (scenario) args.push('--scenario', scenario);
-    return { lang, args, outDir };
+    return { lang, args, outDir, mode: 'local' };
   } finally {
     lines.close();
   }
+}
+
+async function collectUrl(lines: Lines, out: (s: string) => void, lang: Lang, site: string): Promise<InteractiveResult | number> {
+  const t = T[lang];
+  out('');
+  for (const l of t.urlIntro) out('  ' + l);
+  out('');
+  const ok = await lines.ask(t.urlQ2);
+  if (ok === null || !/^\s*(y|yes|はい|ok)\s*$/i.test(ok)) { out(t.urlNo); return 3; }
+  const o = await lines.ask(t.urlQ3);
+  const outDir = (o === null ? '' : cleanPath(o)) || './offline-proof-report';
+  return { lang, args: ['--url', site, '--report', 'all', '--out', outDir, '--lang', lang], outDir, mode: 'url' };
+}
+
+/** Plain-words result for the live website check. */
+export function urlPlainSummary(lang: Lang, code: number, outDir: string, assistHint?: string): string {
+  const t = T[lang];
+  const L: string[] = ['', t.resultTitle];
+  L.push('  ' + (code === 0 ? t.url0 : code === 1 ? t.url1 : code === 2 ? t.url2 : code === 4 ? t.url4 : t.error));
+  if (code !== 3) {
+    L.push('', t.report, '  ' + path.join(path.resolve(outDir), 'report.html'), t.folder + ' ' + path.resolve(outDir));
+  }
+  if (assistHint) L.push('', t.assistCmd, '  ' + assistHint);
+  L.push('', lang === 'ja' ? DISCLAIMER_JA : DISCLAIMER_EN, '');
+  L.push(t.exit + ': ' + code + ' (0 = ' + (lang === 'ja' ? '漏れなし' : 'no leak seen') + ', 1 = ' + (lang === 'ja' ? '漏れあり' : 'leak') + ', 2 = ' + (lang === 'ja' ? '判定不能' : 'inconclusive') + ', 3 = ' + (lang === 'ja' ? '設定エラー' : 'setup error') + ', 4 = ' + (lang === 'ja' ? '要確認' : 'check needed') + ')');
+  return L.join('\n');
+}
+
+/** Asks one more y/N question on the same input (used for the --assist offer). */
+export async function askYesNo(io: InteractiveIO, lang: Lang): Promise<boolean> {
+  const lines = new Lines(io);
+  try { const a = await lines.ask(T[lang].assistAsk); return a !== null && /^\s*(y|yes|はい)\s*$/i.test(a); } finally { lines.close(); }
 }
 
 export function plainSummary(lang: Lang, code: number, outDir: string): string {
