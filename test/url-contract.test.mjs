@@ -26,10 +26,10 @@ test('local option parsing is identical to 0.1.0', async () => {
 });
 
 test('every 0.1.0 --help line is still there (only the version changed)', async () => {
-  const old = (await readFile(path.join(fx, 'frozen-help.txt'), 'utf8')).split('\n').filter((l) => l.trim());
+  const old = (await readFile(path.join(fx, 'frozen-help.txt'), 'utf8')).split(/\r?\n/).filter((l) => l.trim());
   const r = await run(['--help'], root);
   assert.equal(r.code, 0);
-  const now = r.stdout.split('\n');
+  const now = r.stdout.split(/\r?\n/);
   assert.match(now[0], /^offline-proof 0\.2\.0/);
   // The disclaimer gained one approved sentence in 0.2.0; it is checked separately.
   for (const l of old.slice(1).filter((x) => !x.startsWith('Disclaimer:'))) assert.ok(now.includes(l), 'missing help line: ' + l);

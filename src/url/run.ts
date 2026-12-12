@@ -213,7 +213,7 @@ export async function runUrl(o: UrlOptions, shared?: { browser: Browser; label: 
     return p;
   };
 
-  const opts = { browser: o.browser, executablePath: o.executablePath, headed: o.headed || (o.assist && !process.env.OFFLINE_PROOF_ASSIST_HEADLESS) } as AuditOptions;
+  const opts = { browser: o.browser, executablePath: o.executablePath, headed: o.assist && process.env.OFFLINE_PROOF_ASSIST_HEADLESS ? false : o.headed || o.assist } as AuditOptions;
   const bl = shared || (await launch(opts, false));
   d.browserLabel = bl.label;
   d.browserVersion = bl.browser.version();
