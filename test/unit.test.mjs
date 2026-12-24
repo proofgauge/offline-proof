@@ -67,3 +67,13 @@ test('parseArgs defaults and options', () => {
   assert.throws(() => parseArgs(['a.html', '--wait', 'abc']));
   assert.throws(() => parseArgs(['a.html', 'b.html']));
 });
+
+import { evaluate } from '../dist/verdict.js';
+
+test('normal-only audit cannot certify offline operation', () => {
+  const pass = { mode: 'normal', loaded: true, attempts: [], internalErrors: [], pageErrors: [], consoleErrors: [], steps: [], localFailures: [], serviceWorkerRegistrations: [], popups: 0, observedMs: 10 };
+  const opts = { strict: false, hasScenario: false, serviceWorkers: 'block', waitMs: 10 };
+  assert.equal(evaluate([pass], [], [], opts).verdict, 'INCONCLUSIVE');
+  assert.equal(evaluate([{ ...pass, mode: 'offline' }], [], [], opts).verdict, 'PASS');
+  assert.equal(evaluate([pass, { ...pass, mode: 'offline' }], [], [], opts).verdict, 'PASS');
+});
