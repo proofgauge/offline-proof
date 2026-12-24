@@ -118,6 +118,8 @@ export function evaluate(passes: PassResult[], deps: DeclaredDependency[], menti
 
   if (opts.strict) for (const x of f) if (x.severity === 'warn') { x.severity = 'fail'; x.message = '[strict] ' + x.message; }
 
+  if (!offline) f.push({ severity: 'inconclusive', code: 'OFFLINE_NOT_TESTED', message: 'No offline pass was run; offline operation has not been verified.' });
+
   const fail = f.find((x) => x.severity === 'fail');
   const inc = f.find((x) => x.severity === 'inconclusive');
   const anyLoaded = passes.some((p) => p.loaded);
